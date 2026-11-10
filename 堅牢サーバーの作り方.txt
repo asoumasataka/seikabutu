@@ -1,0 +1,40 @@
+■root権限のみ編集：制限付きのコマンド一覧
+sudo mkdir -p /home/userName/home/userName/bin
+sudo chown userName:userName /home/userName/home/userName/bin
+sudo ln -s /usr/bin/ls /home/userName/home/userName/bin/ls
+sudo ln -s /usr/bin/cat /home/userName/home/userName/bin/cat
+
+■root権限のみ編集
+sudo chown -R root:root /home/userName/home/userName/bin/
+sudo chmod 755 /home/userName/home/userName/bin/
+
+
+■一般ユーザー「.bashrc」ファイルの設定
+export PATH=$HOME/bin
+unset -f command_not_found_handle 2>/dev/null
+command_not_found_handle(){
+return 127
+}
+
+■一般ユーザー「.profile」ファイルの設定
+export PATH=$HOME/bin
+
+■sshサーバの設定
+Match User userName
+    X11Forwarding no
+    AllowTcpForwarding no
+    AllowAgentForwarding no
+    PermitTunnel no
+
+■システム環境変数の修正
+/etc/passwd
+
+
+■堅牢サーバーの構築
+①一般ユーザーはホームディレクトリより移動できない
+②使えるコマンドは制限され「cdを使えない、lsとcatのみ」
+③「.bashrc」「.profile」でコマンドのaliasを作り制御する
+④初期ディレクトリの固定「/home/userName/home/userName/」にする
+⑤sshサーバはエイリアスで見れるパスを制限する「/home/userName/home」=「/」と見えるようにする
+⑥システム環境変数とユーザー環境変数。極力サーバー内部には入れないようにする
+
